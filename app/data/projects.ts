@@ -1,3 +1,22 @@
+export interface Project {
+  id: number;
+  title: string;
+  slug: string;
+
+  thumbnail: string;
+  cover: string;
+
+  client: string;
+  year: string;
+  category: string;
+
+  services: string[];
+
+  description: string;
+
+  gallery: string[];
+}
+
 export const projects: Project[] = [
   {
     id: 1,

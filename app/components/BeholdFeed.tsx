@@ -1,35 +1,33 @@
 "use client";
 
-import { useEffect } from "react";
-
-declare global {
-  namespace JSX {
-    interface IntrinsicElements {
-      "behold-widget": React.DetailedHTMLProps<
-        React.HTMLAttributes<HTMLElement>,
-        HTMLElement
-      > & {
-        "feed-id": string;
-      };
-    }
-  }
-}
+import { useEffect, useRef } from "react";
 
 export default function BeholdFeed() {
+  const containerRef = useRef<HTMLDivElement>(null);
+
   useEffect(() => {
-    if (document.getElementById("behold-widget-script")) return;
+    if (!document.getElementById("behold-widget-script")) {
+      const script = document.createElement("script");
+      script.id = "behold-widget-script";
+      script.type = "module";
+      script.src = "https://w.behold.so/widget.js";
+      document.head.appendChild(script);
+    }
 
-    const script = document.createElement("script");
-    script.id = "behold-widget-script";
-    script.type = "module";
-    script.src = "https://w.behold.so/widget.js";
+    if (containerRef.current) {
+      containerRef.current.innerHTML = "";
 
-    document.head.appendChild(script);
+      const widget = document.createElement("behold-widget");
+      widget.setAttribute("feed-id", "jsLAy9AL2e6gFzVLKYm6");
+
+      containerRef.current.appendChild(widget);
+    }
   }, []);
 
   return (
-    <div className="behold-wrapper">
-      <behold-widget feed-id="jsLAy9AL2e6gFzVLKYm6" />
-    </div>
+    <div
+      ref={containerRef}
+      className="behold-wrapper"
+    />
   );
 }
