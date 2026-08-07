@@ -1,8 +1,8 @@
 import Link from "next/link";
-import PortfolioItem from "./PortfolioItem";
-import { projects } from "../data/projects";
+import PortfolioItem from "../Portfolio/PortfolioItem";
+import { projects } from "../../data/projects";
 
-export default function TheGoods() {
+export default function TheGoodsDesktop() {
   return (
     <section
       id="goods"

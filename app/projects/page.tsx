@@ -1,9 +1,9 @@
-import Navbar from "../components/Navbar";
-import Footer from "../components/Footer";
+import Navbar from "../components/Navbar/Navbar";
+import Footer from "../components/Footer/Footer";
 import PortfolioItem from "../components/PortfolioItem";
 import { projects } from "../data/projects";
 import InstagramSection from "../components/InstagramSection";
-import Divider from "../components/Divider";
+import Divider from "../components/Divider/Divider";
 
 export default function ProjectsPage() {
   return (

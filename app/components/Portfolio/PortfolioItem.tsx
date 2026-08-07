@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion } from "framer-motion";
-import { Project } from "../data/projects";
+import { Project } from "../../data/projects";
 
 interface PortfolioItemProps {
   project: Project;
@@ -47,9 +47,6 @@ export default function PortfolioItem({
             src={project.thumbnail}
             alt={project.title}
             fill
-            sizes="(max-width:768px) 100vw,
-                   (max-width:1280px) 50vw,
-                   33vw"
             className="object-cover"
           />
 
