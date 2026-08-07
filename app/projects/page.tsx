@@ -2,7 +2,7 @@ import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
 import PortfolioItem from "../components/Portfolio/PortfolioItem";
 import { projects } from "../data/projects";
-import Instagram from "../components/Instagram/Instagram";
+import InstagramSection from "../components/Instagram/InstagramSection";
 import Divider from "../components/Divider/Divider";
 
 export default function ProjectsPage() {
@@ -46,7 +46,7 @@ export default function ProjectsPage() {
 
         <Divider className="mt-28" />
 
-        <Instagram />
+        <InstagramSection />
       </section>
 
       <Footer />
