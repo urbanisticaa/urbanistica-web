@@ -1,6 +1,6 @@
 "use client";
 
-import BeholdFeed from "./BeholdFeed";
+import BeholdFeed from "../BeholdFeed";
 
 export default function InstagramSection() {
   return (
