@@ -2,17 +2,15 @@ import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
 import PortfolioItem from "../components/Portfolio/PortfolioItem";
 import { projects } from "../data/projects";
-import InstagramSection from "../components/InstagramSection";
+import Instagram from "../components/Instagram/Instagram";
 import Divider from "../components/Divider/Divider";
 
 export default function ProjectsPage() {
   return (
-    <main className="min-h-screen bg-black text-white">
+    <main className="bg-black min-h-screen">
       <Navbar />
 
       <section className="max-w-[1450px] mx-auto px-8 pt-44 pb-32">
-        {/* Heading */}
-
         <h1
           className="
             text-center
@@ -26,8 +24,6 @@ export default function ProjectsPage() {
         >
           Our masterpieces
         </h1>
-
-        {/* Portfolio Grid */}
 
         <div
           className="
@@ -48,14 +44,9 @@ export default function ProjectsPage() {
           ))}
         </div>
 
-        {/* Divider */}
-
         <Divider className="mt-28" />
 
-        {/* Instagram */}
-
-        <InstagramSection />
-
+        <Instagram />
       </section>
 
       <Footer />
