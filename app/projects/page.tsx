@@ -1,6 +1,6 @@
 import Navbar from "../components/Navbar/Navbar";
 import Footer from "../components/Footer/Footer";
-import PortfolioItem from "../components/PortfolioItem";
+import PortfolioItem from "../components/Portfolio/PortfolioItem";
 import { projects } from "../data/projects";
 import InstagramSection from "../components/InstagramSection";
 import Divider from "../components/Divider/Divider";

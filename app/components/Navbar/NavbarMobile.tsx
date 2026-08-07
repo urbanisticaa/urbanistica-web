@@ -1,9 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { usePathname } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Link as ScrollLink } from "react-scroll";
@@ -40,7 +40,7 @@ export default function NavbarMobile() {
       <motion.nav
         initial={{
           opacity: 0,
-          y: -30,
+          y: -20,
         }}
         animate={{
           opacity: 1,
@@ -54,13 +54,13 @@ export default function NavbarMobile() {
           top-0
           left-0
           z-50
-          w-full
-          bg-black
-          px-6
-          py-5
           flex
+          w-full
           items-center
           justify-between
+          bg-black
+          px-4
+          py-5
         "
       >
         <button
@@ -74,8 +74,8 @@ export default function NavbarMobile() {
           <Image
             src="/logo.png"
             alt="Urbanistica"
-            width={130}
-            height={40}
+            width={125}
+            height={38}
             priority
           />
         </button>
@@ -88,8 +88,8 @@ export default function NavbarMobile() {
           className="text-white"
         >
           <Menu
-            size={34}
-            strokeWidth={1.6}
+            size={30}
+            strokeWidth={1.8}
           />
         </motion.button>
       </motion.nav>
@@ -97,7 +97,6 @@ export default function NavbarMobile() {
       <AnimatePresence>
 
         {menuOpen && (
-
           <>
 
             {/* Overlay */}
@@ -122,7 +121,7 @@ export default function NavbarMobile() {
               "
             />
 
-            {/* Menu */}
+            {/* PANEL */}
 
             <motion.aside
               initial={{
@@ -136,60 +135,59 @@ export default function NavbarMobile() {
               }}
               transition={{
                 duration: .45,
-                ease: [0.22,1,0.36,1],
+                ease: [0.22, 1, 0.36, 1],
               }}
               className="
                 fixed
-                top-0
                 right-0
+                top-0
                 z-[100]
+                flex
                 h-screen
                 w-full
-                bg-[#F8F8F6]
-                flex
                 flex-col
-                px-8
-                pt-8
-                pb-10
+                bg-white
+                px-4
+                pt-7
+                pb-8
               "
             >
 
-              {/* Top */}
+              {/* HEADER */}
 
               <div className="flex items-center justify-between">
 
                 <Image
                   src="/fav.png"
                   alt="Urbanistica"
-                  width={42}
-                  height={42}
+                  width={38}
+                  height={38}
                 />
 
                 <motion.button
                   whileTap={{
-                    scale:.9,
+                    scale: .92,
                   }}
                   onClick={() => setMenuOpen(false)}
                   className="text-black"
                 >
                   <X
-                    size={34}
+                    size={30}
                     strokeWidth={1.8}
                   />
                 </motion.button>
 
               </div>
 
-              {/* Center */}
-
-              <div
+              {/* MENU */}
+                            <div
                 className="
                   flex-1
                   flex
                   flex-col
                   items-center
                   justify-center
-                  gap-10
+                  gap-[48px]
                 "
               >
 
@@ -203,10 +201,13 @@ export default function NavbarMobile() {
                       offset={-20}
                       onClick={() => setMenuOpen(false)}
                       className="
-                        text-[34px]
-                        leading-none
                         cursor-pointer
+                        text-[22px]
+                        leading-none
                         text-black
+                        transition-opacity
+                        duration-300
+                        hover:opacity-60
                       "
                     >
                       The Goods
@@ -219,10 +220,13 @@ export default function NavbarMobile() {
                       offset={20}
                       onClick={() => setMenuOpen(false)}
                       className="
-                        text-[34px]
-                        leading-none
                         cursor-pointer
+                        text-[22px]
+                        leading-none
                         text-black
+                        transition-opacity
+                        duration-300
+                        hover:opacity-60
                       "
                     >
                       Process
@@ -235,10 +239,13 @@ export default function NavbarMobile() {
                       offset={20}
                       onClick={() => setMenuOpen(false)}
                       className="
-                        text-[34px]
-                        leading-none
                         cursor-pointer
+                        text-[22px]
+                        leading-none
                         text-black
+                        transition-opacity
+                        duration-300
+                        hover:opacity-60
                       "
                     >
                       Minds
@@ -251,10 +258,13 @@ export default function NavbarMobile() {
                       offset={20}
                       onClick={() => setMenuOpen(false)}
                       className="
-                        text-[34px]
-                        leading-none
                         cursor-pointer
+                        text-[22px]
+                        leading-none
                         text-black
+                        transition-opacity
+                        duration-300
+                        hover:opacity-60
                       "
                     >
                       Contact
@@ -267,45 +277,50 @@ export default function NavbarMobile() {
                     href="/"
                     onClick={() => setMenuOpen(false)}
                     className="
-                      text-[34px]
+                      text-[22px]
                       text-black
+                      transition-opacity
+                      duration-300
+                      hover:opacity-60
                     "
                   >
                     Back Home
                   </Link>
 
                 )}
-                              </div>
 
-              {/* Bottom */}
+              </div>
+
+              {/* BOTTOM */}
 
               <div
                 className="
+                  mt-16
                   flex
+                  w-full
                   flex-col
                   items-center
                 "
               >
 
                 <motion.a
+                  whileTap={{
+                    scale: .97,
+                  }}
                   href="/#contact"
                   onClick={() => setMenuOpen(false)}
-                  whileTap={{
-                    scale: .96,
-                  }}
                   className="
-                    w-full
-                    h-[58px]
                     flex
+                    h-[52px]
+                    w-full
+                    max-w-[320px]
                     items-center
                     justify-center
                     border-2
-                    text-[18px]
-                    font-medium
                     bg-white
+                    text-[15px]
+                    font-medium
                     text-black
-                    transition-all
-                    duration-300
                   "
                   style={{
                     borderImage:
@@ -317,21 +332,20 @@ export default function NavbarMobile() {
 
                 <div
                   className="
-                    mt-14
+                    mt-[60px]
                     flex
                     flex-col
                     items-center
                     text-center
-                    text-black
                   "
-                >
-
-                  <a
+                >                  <a
                     href="mailto:hello@urbanistica.wtf"
                     className="
-                      text-[17px]
-                      hover:opacity-70
-                      transition
+                      text-[15px]
+                      text-black
+                      transition-opacity
+                      duration-300
+                      hover:opacity-60
                     "
                   >
                     hello@urbanistica.wtf
@@ -340,10 +354,12 @@ export default function NavbarMobile() {
                   <a
                     href="tel:+38345484206"
                     className="
-                      mt-8
-                      text-[17px]
-                      hover:opacity-70
-                      transition
+                      mt-[15px]
+                      text-[15px]
+                      text-black
+                      transition-opacity
+                      duration-300
+                      hover:opacity-60
                     "
                   >
                     +383 45 848 206
@@ -351,9 +367,10 @@ export default function NavbarMobile() {
 
                   <p
                     className="
-                      mt-8
-                      text-[17px]
-                      leading-7
+                      mt-[15px]
+                      text-[15px]
+                      leading-[1.5]
+                      text-black
                     "
                   >
                     Str. 7 Shtatori 60
@@ -365,17 +382,17 @@ export default function NavbarMobile() {
 
                 <div
                   className="
-                    mt-12
+                    mt-[50px]
                     flex
                     items-center
                     justify-center
-                    gap-5
+                    gap-6
                   "
                 >
 
                   <motion.a
                     whileHover={{
-                      opacity: .75,
+                      opacity: .7,
                     }}
                     href="https://www.behance.net/dionkrasniqi"
                     target="_blank"
@@ -383,14 +400,14 @@ export default function NavbarMobile() {
                     <Image
                       src="/behance.png"
                       alt="Behance"
-                      width={38}
-                      height={38}
+                      width={30}
+                      height={30}
                     />
                   </motion.a>
 
                   <motion.a
                     whileHover={{
-                      opacity: .75,
+                      opacity: .7,
                     }}
                     href="https://instagram.com/urbanistica.wtf"
                     target="_blank"
@@ -398,14 +415,14 @@ export default function NavbarMobile() {
                     <Image
                       src="/instagram.png"
                       alt="Instagram"
-                      width={38}
-                      height={38}
+                      width={30}
+                      height={30}
                     />
                   </motion.a>
 
                   <motion.a
                     whileHover={{
-                      opacity: .75,
+                      opacity: .7,
                     }}
                     href="https://www.linkedin.com/"
                     target="_blank"
@@ -413,22 +430,22 @@ export default function NavbarMobile() {
                     <Image
                       src="/linkedin.png"
                       alt="LinkedIn"
-                      width={38}
-                      height={38}
+                      width={30}
+                      height={30}
                     />
                   </motion.a>
 
                   <motion.a
                     whileHover={{
-                      opacity: .75,
+                      opacity: .7,
                     }}
                     href="#"
                   >
                     <Image
                       src="/facebook.png"
                       alt="Facebook"
-                      width={38}
-                      height={38}
+                      width={30}
+                      height={30}
                     />
                   </motion.a>
 
@@ -437,16 +454,16 @@ export default function NavbarMobile() {
                 <Image
                   src="/fav.png"
                   alt="Urbanistica"
-                  width={42}
-                  height={42}
-                  className="mt-10"
+                  width={36}
+                  height={36}
+                  className="mt-[45px]"
                 />
 
                 <p
                   className="
-                    mt-6
+                    mt-5
                     text-center
-                    text-[13px]
+                    text-[12px]
                     text-neutral-500
                   "
                 >
@@ -456,9 +473,7 @@ export default function NavbarMobile() {
                   </span>
                 </p>
 
-              </div>
-
-            </motion.aside>
+              </div>            </motion.aside>
 
           </>
 

@@ -6,9 +6,9 @@ export default function HeroMobile() {
   return (
     <section
       className="
-        pt-[110px]
+        pt-[108px]
+        pb-10
         px-4
-        pb-12
       "
     >
       <motion.div
@@ -28,7 +28,7 @@ export default function HeroMobile() {
         <motion.h1
           initial={{
             opacity: 0,
-            y: 25,
+            y: 20,
           }}
           animate={{
             opacity: 1,
@@ -41,21 +41,21 @@ export default function HeroMobile() {
           className="
             brand-gradient
             mx-auto
-            max-w-[360px]
-            text-[24px]
-            leading-[1.08]
-            tracking-[-0.04em]
+            max-w-[305px]
+            text-[20px]
+            leading-[1.15]
+            tracking-[-0.03em]
           "
         >
           Bringing a new standard of design
-<br />
-and marketing to your business.
+          <br />
+          and marketing to your business.
         </motion.h1>
 
         <motion.p
           initial={{
             opacity: 0,
-            y: 20,
+            y: 15,
           }}
           animate={{
             opacity: 1,
@@ -67,11 +67,11 @@ and marketing to your business.
           }}
           className="
             mx-auto
-            mt-4
-            max-w-[285px]
-            text-[12px]
-            leading-[1.45]
+            mt-[14px]
+            whitespace-nowrap
+            text-[7px]
             font-light
+            leading-none
             text-white/70
           "
         >
