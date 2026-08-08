@@ -17,21 +17,48 @@ body {
   font-family: var(--font-stack-sans);
 }
 
+/* =========================================================
+   URBANISTICA TEXT GRADIENT
+   ========================================================= */
+
 .brand-gradient {
-  background: linear-gradient(
-    135deg,
+  display: inline-block;
+
+  background-image: linear-gradient(
+    90deg,
     #A52E3F 0%,
     #EE9E44 50%,
     #94E3E7 100%
   );
 
-  background-size: 120% 120%;
-  background-position: center;
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  background-position: left top;
 
   -webkit-background-clip: text;
   background-clip: text;
+
   -webkit-text-fill-color: transparent;
+  color: transparent;
 }
+
+/* =========================================================
+   URBANISTICA BACKGROUND GRADIENT
+   ========================================================= */
+
+.brand-gradient-bg {
+  background: linear-gradient(
+    90deg,
+    #4F161F 0%,
+    #A52E3F 30.288%,
+    #EE9E44 69.231%,
+    #94E3E7 100%
+  );
+}
+
+/* =========================================================
+   SCROLL
+   ========================================================= */
 
 html,
 body {
@@ -51,7 +78,9 @@ html.lenis body {
   overflow: hidden;
 }
 
-/* ---------- Behold ---------- */
+/* =========================================================
+   BEHOLD
+   ========================================================= */
 
 .behold-wrapper {
   width: 100%;
@@ -60,14 +89,4 @@ html.lenis body {
 behold-widget {
   width: 100%;
   display: block;
-}
-
-.brand-gradient-bg{
-    background: linear-gradient(
-        90deg,
-        #4F161F 0%,
-        #A52E3F 30.288%,
-        #EE9E44 69.231%,
-        #94E3E7 100%
-    );
 }

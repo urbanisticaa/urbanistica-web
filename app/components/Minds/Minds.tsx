@@ -3,7 +3,10 @@ import MindsMobile from "./MindsMobile";
 
 export default function Minds() {
   return (
-    <>
+    <section
+      id="minds"
+      className="scroll-mt-[80px]"
+    >
       <div className="hidden lg:block">
         <MindsDesktop />
       </div>
@@ -11,6 +14,6 @@ export default function Minds() {
       <div className="block lg:hidden">
         <MindsMobile />
       </div>
-    </>
+    </section>
   );
 }

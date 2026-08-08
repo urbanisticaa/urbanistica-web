@@ -6,11 +6,28 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { Link as ScrollLink } from "react-scroll";
+
+const menuItems = [
+  {
+    label: "The Goods",
+    target: "goods",
+  },
+  {
+    label: "Process",
+    target: "process",
+  },
+  {
+    label: "Minds",
+    target: "minds",
+  },
+  {
+    label: "Contact",
+    target: "contact",
+  },
+];
 
 export default function NavbarMobile() {
   const pathname = usePathname();
-
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -30,13 +47,37 @@ export default function NavbarMobile() {
 
     window.addEventListener("keydown", esc);
 
-    return () => window.removeEventListener("keydown", esc);
+    return () => {
+      window.removeEventListener("keydown", esc);
+    };
   }, []);
+
+  const handleSectionClick = (target: string) => {
+    setMenuOpen(false);
+
+    if (pathname !== "/") {
+      window.location.href = `/#${target}`;
+      return;
+    }
+
+    setTimeout(() => {
+      const section = document.getElementById(target);
+
+      if (!section) {
+        console.error(`Section #${target} was not found.`);
+        return;
+      }
+
+      section.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }, 50);
+  };
 
   return (
     <>
       {/* NAVBAR */}
-
       <motion.nav
         initial={{
           opacity: 0,
@@ -47,7 +88,7 @@ export default function NavbarMobile() {
           y: 0,
         }}
         transition={{
-          duration: .45,
+          duration: 0.45,
         }}
         className="
           fixed
@@ -63,13 +104,19 @@ export default function NavbarMobile() {
           py-5
         "
       >
+        {/* LOGO */}
         <button
-          onClick={() =>
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth",
-            })
-          }
+          type="button"
+          onClick={() => {
+            if (pathname === "/") {
+              window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+              });
+            } else {
+              window.location.href = "/";
+            }
+          }}
         >
           <Image
             src="/logo.png"
@@ -80,12 +127,15 @@ export default function NavbarMobile() {
           />
         </button>
 
+        {/* HAMBURGER */}
         <motion.button
+          type="button"
           whileTap={{
-            scale: .92,
+            scale: 0.92,
           }}
           onClick={() => setMenuOpen(true)}
           className="text-white"
+          aria-label="Open menu"
         >
           <Menu
             size={30}
@@ -95,12 +145,9 @@ export default function NavbarMobile() {
       </motion.nav>
 
       <AnimatePresence>
-
         {menuOpen && (
           <>
-
-            {/* Overlay */}
-
+            {/* OVERLAY */}
             <motion.div
               initial={{
                 opacity: 0,
@@ -121,8 +168,7 @@ export default function NavbarMobile() {
               "
             />
 
-            {/* PANEL */}
-
+            {/* MENU PANEL */}
             <motion.aside
               initial={{
                 x: "100%",
@@ -134,7 +180,7 @@ export default function NavbarMobile() {
                 x: "100%",
               }}
               transition={{
-                duration: .45,
+                duration: 0.45,
                 ease: [0.22, 1, 0.36, 1],
               }}
               className="
@@ -152,11 +198,8 @@ export default function NavbarMobile() {
                 pb-8
               "
             >
-
               {/* HEADER */}
-
               <div className="flex items-center justify-between">
-
                 <Image
                   src="/fav.png"
                   alt="Urbanistica"
@@ -165,134 +208,51 @@ export default function NavbarMobile() {
                 />
 
                 <motion.button
+                  type="button"
                   whileTap={{
-                    scale: .92,
+                    scale: 0.92,
                   }}
                   onClick={() => setMenuOpen(false)}
                   className="text-black"
+                  aria-label="Close menu"
                 >
                   <X
                     size={30}
                     strokeWidth={1.8}
                   />
                 </motion.button>
-
               </div>
 
-              {/* MENU */}
-                            <div
+              {/* MENU ITEMS */}
+              <div
                 className="
-                  flex-1
                   flex
+                  flex-1
                   flex-col
                   items-center
                   justify-center
                   gap-[48px]
                 "
               >
-
-                {pathname === "/" ? (
-                  <>
-
-                    <ScrollLink
-                      to="goods"
-                      smooth
-                      duration={800}
-                      offset={-20}
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        cursor-pointer
-                        text-[22px]
-                        leading-none
-                        text-black
-                        transition-opacity
-                        duration-300
-                        hover:opacity-60
-                      "
-                    >
-                      The Goods
-                    </ScrollLink>
-
-                    <ScrollLink
-                      to="process"
-                      smooth
-                      duration={800}
-                      offset={20}
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        cursor-pointer
-                        text-[22px]
-                        leading-none
-                        text-black
-                        transition-opacity
-                        duration-300
-                        hover:opacity-60
-                      "
-                    >
-                      Process
-                    </ScrollLink>
-
-                    <ScrollLink
-                      to="minds"
-                      smooth
-                      duration={800}
-                      offset={20}
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        cursor-pointer
-                        text-[22px]
-                        leading-none
-                        text-black
-                        transition-opacity
-                        duration-300
-                        hover:opacity-60
-                      "
-                    >
-                      Minds
-                    </ScrollLink>
-
-                    <ScrollLink
-                      to="contact"
-                      smooth
-                      duration={800}
-                      offset={20}
-                      onClick={() => setMenuOpen(false)}
-                      className="
-                        cursor-pointer
-                        text-[22px]
-                        leading-none
-                        text-black
-                        transition-opacity
-                        duration-300
-                        hover:opacity-60
-                      "
-                    >
-                      Contact
-                    </ScrollLink>
-
-                  </>
-                ) : (
-
-                  <Link
-                    href="/"
-                    onClick={() => setMenuOpen(false)}
+                {menuItems.map((item) => (
+                  <button
+                    key={item.target}
+                    type="button"
+                    onClick={() =>
+                      handleSectionClick(item.target)
+                    }
                     className="
                       text-[22px]
+                      leading-none
                       text-black
-                      transition-opacity
-                      duration-300
-                      hover:opacity-60
                     "
                   >
-                    Back Home
-                  </Link>
-
-                )}
-
+                    {item.label}
+                  </button>
+                ))}
               </div>
 
               {/* BOTTOM */}
-
               <div
                 className="
                   mt-16
@@ -302,10 +262,9 @@ export default function NavbarMobile() {
                   items-center
                 "
               >
-
                 <motion.a
                   whileTap={{
-                    scale: .97,
+                    scale: 0.97,
                   }}
                   href="/#contact"
                   onClick={() => setMenuOpen(false)}
@@ -338,15 +297,10 @@ export default function NavbarMobile() {
                     items-center
                     text-center
                   "
-                >                  <a
+                >
+                  <a
                     href="mailto:hello@urbanistica.wtf"
-                    className="
-                      text-[15px]
-                      text-black
-                      transition-opacity
-                      duration-300
-                      hover:opacity-60
-                    "
+                    className="text-[15px] text-black"
                   >
                     hello@urbanistica.wtf
                   </a>
@@ -357,9 +311,6 @@ export default function NavbarMobile() {
                       mt-[15px]
                       text-[15px]
                       text-black
-                      transition-opacity
-                      duration-300
-                      hover:opacity-60
                     "
                   >
                     +383 45 848 206
@@ -377,7 +328,6 @@ export default function NavbarMobile() {
                     <br />
                     Gjilan, Kosovo
                   </p>
-
                 </div>
 
                 <div
@@ -389,13 +339,10 @@ export default function NavbarMobile() {
                     gap-6
                   "
                 >
-
-                  <motion.a
-                    whileHover={{
-                      opacity: .7,
-                    }}
+                  <a
                     href="https://www.behance.net/dionkrasniqi"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <Image
                       src="/behance.png"
@@ -403,14 +350,12 @@ export default function NavbarMobile() {
                       width={30}
                       height={30}
                     />
-                  </motion.a>
+                  </a>
 
-                  <motion.a
-                    whileHover={{
-                      opacity: .7,
-                    }}
+                  <a
                     href="https://instagram.com/urbanistica.wtf"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <Image
                       src="/instagram.png"
@@ -418,14 +363,12 @@ export default function NavbarMobile() {
                       width={30}
                       height={30}
                     />
-                  </motion.a>
+                  </a>
 
-                  <motion.a
-                    whileHover={{
-                      opacity: .7,
-                    }}
+                  <a
                     href="https://www.linkedin.com/"
                     target="_blank"
+                    rel="noopener noreferrer"
                   >
                     <Image
                       src="/linkedin.png"
@@ -433,22 +376,16 @@ export default function NavbarMobile() {
                       width={30}
                       height={30}
                     />
-                  </motion.a>
+                  </a>
 
-                  <motion.a
-                    whileHover={{
-                      opacity: .7,
-                    }}
-                    href="#"
-                  >
+                  <a href="#">
                     <Image
                       src="/facebook.png"
                       alt="Facebook"
                       width={30}
                       height={30}
                     />
-                  </motion.a>
-
+                  </a>
                 </div>
 
                 <Image
@@ -472,15 +409,11 @@ export default function NavbarMobile() {
                     Urbanistica™
                   </span>
                 </p>
-
-              </div>            </motion.aside>
-
+              </div>
+            </motion.aside>
           </>
-
         )}
-
       </AnimatePresence>
-
     </>
   );
 }
